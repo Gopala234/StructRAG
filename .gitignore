@@ -1,0 +1,44 @@
+# Virtual Environments
+venv/
+env/
+.env
+
+# Python Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook Cache
+.ipynb_checkpoints
+
+# Logs & Diagnostics
+*.log
+diagnostic_output.txt
+.gemini/
+
+# Databases & Vector Stores (Too large/local for Git)
+data/qdrant_db/
+
+# Legacy / Scratch Pad Scripts
+scripts/agent_pipeline.py
+scripts/test_query.py
+scripts/spot_check.py
+scripts/check_parsed_output.py
