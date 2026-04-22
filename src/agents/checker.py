@@ -4,6 +4,7 @@ from dotenv import load_dotenv # Add this import
 from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.output_parsers import StrOutputParser
 
@@ -21,10 +22,23 @@ class CheckerOutput(BaseModel):
     feedback_for_retry: Optional[str] = Field(description="If FAIL, provide a precise 1-sentence instruction on what the previous agents must change (e.g., 'Section is over-reinforced. Use doubly reinforced equations.'). If PASS, return null.")
 
 # --- 2. INITIALIZE STRUCTURED LLM ---
+# --- GOOGLE AI STUDIO (ACTIVE) ---
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash",
+    model="gemini-3.1-flash-lite-preview",
     temperature=0, # Must be zero for objective auditing
+    max_retries=3,
+    timeout=120,
 )
+
+# --- OPENROUTER (DISABLED) ---
+# llm = ChatOpenAI(
+#     base_url="https://openrouter.ai/api/v1",
+#     api_key=os.getenv("OPENROUTER_API_KEY"),
+#     model="google/gemini-2.5-flash",
+#     temperature=0,
+#     max_retries=3,
+#     timeout=120,
+# )
 structured_checker = llm.with_structured_output(CheckerOutput)
 
 CHECKER_SYSTEM_PROMPT = """

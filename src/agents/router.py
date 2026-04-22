@@ -3,17 +3,32 @@ import os
 import json
 from dotenv import load_dotenv # Add this import
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.output_parsers import StrOutputParser
 
 # Load the environment variables from your .env file
 load_dotenv()
 
+# --- GOOGLE AI STUDIO (ACTIVE) ---
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash",
+    model="gemini-3.1-flash-lite-preview",
     temperature=0,
     max_tokens=2048,
+    max_retries=3,
+    timeout=120,
 )
+
+# --- OPENROUTER (DISABLED) ---
+# llm = ChatOpenAI(
+#     base_url="https://openrouter.ai/api/v1",
+#     api_key=os.getenv("OPENROUTER_API_KEY"),
+#     model="google/gemini-2.5-flash",
+#     temperature=0,
+#     max_tokens=2048,
+#     max_retries=3,
+#     timeout=120,
+# )
 
 ROUTER_SYSTEM_PROMPT = """
 You are a structural engineering query parser.

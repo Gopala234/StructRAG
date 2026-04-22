@@ -32,7 +32,9 @@ share/python-wheels/
 # Logs & Diagnostics
 *.log
 diagnostic_output.txt
+terminal_output.txt
 .gemini/
+task.md
 
 # Databases & Vector Stores (Too large/local for Git)
 data/qdrant_db/
