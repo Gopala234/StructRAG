@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-orange)
-![Gemini](https://img.shields.io/badge/LLM-Gemini_2.5_Flash_%7C_Pro-brightgreen)
+![Gemini](https://img.shields.io/badge/LLM-Gemini_3.1_Flash_Lite-brightgreen)
 ![Qdrant](https://img.shields.io/badge/VectorDB-Qdrant_FastEmbed-red)
 
 **StructRAG** is a limit-state-aware Agentic Retrieval-Augmented Generation (RAG) prototype designed specifically for Reinforced Concrete (RCC) Structural Engineering. Currently focused on *IS 456 : 2000* and *SP 16 : 1980*, this architecture paves the way for a massive integration across IS 1893, IS 13920, and local municipal laws.
