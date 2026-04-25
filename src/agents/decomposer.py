@@ -9,7 +9,7 @@ from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 
-# --- GOOGLE AI STUDIO (ACTIVE) ---
+#--- GOOGLE AI STUDIO (DISABLED) ---
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.1-flash-lite-preview",
     temperature=0,
@@ -18,11 +18,11 @@ llm = ChatGoogleGenerativeAI(
     timeout=120,
 )
 
-# --- OPENROUTER (DISABLED) ---
+# # --- OPENROUTER (ACTIVE) ---
 # llm = ChatOpenAI(
 #     base_url="https://openrouter.ai/api/v1",
 #     api_key=os.getenv("OPENROUTER_API_KEY"),
-#     model="google/gemini-2.5-pro",
+#     model="nvidia/nemotron-3-super-120b-a12b:free",
 #     temperature=0,
 #     max_tokens=10004,
 #     max_retries=3,
